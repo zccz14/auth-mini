@@ -77,3 +77,17 @@ jobs:
           pnpm --dir packages/auth-mini-react-components test
           pnpm --dir packages/auth-mini-react-components run build
           pnpm --dir packages/auth-mini-react-components run pack:check
+
+  sutra:
+    name: Sutra contract check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Sutra
+        run: curl -fsSL https://github.com/zccz14/sutra/releases/download/rolling/install.sh | sh
+
+      - name: Run Sutra check
+        run: PATH="$HOME/.local/bin:$PATH" sutra check
